@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MATE DEPORTIVO | El Pirata en Rosario</title>
+    <title>MATE DEPORTIVO | Talleres & Belgrano</title>
     <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -12,7 +12,7 @@
             --negro-card: #1E1E1E;
             --blanco: #FFFFFF;
             --verde-wa: #25D366;
-            --celeste-belgrano: #00AEEF;
+            --celeste-b: #00AEEF;
         }
 
         body {
@@ -37,19 +37,6 @@
 
         .logo img { height: 50px; }
 
-        .envivo-status {
-            display: flex; align-items: center; gap: 10px;
-            color: var(--naranja); font-family: 'Oswald'; font-size: 1.2rem;
-        }
-
-        .dot {
-            height: 12px; width: 12px; background-color: red;
-            border-radius: 50%; animation: pulse 1.5s infinite;
-            box-shadow: 0 0 10px red;
-        }
-
-        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.3; } 100% { opacity: 1; } }
-
         /* MARQUESINA */
         .marquee-container {
             background: #1a1a1a; border-bottom: 2px solid var(--naranja);
@@ -59,7 +46,7 @@
         .marquee-text {
             display: inline-block; white-space: nowrap;
             animation: marquee 25s linear infinite;
-            font-family: 'Oswald'; font-size: 1rem; color: var(--blanco);
+            font-family: 'Oswald'; font-size: 1rem;
         }
 
         @keyframes marquee { from { transform: translateX(100%); } to { transform: translateX(-100%); } }
@@ -72,7 +59,7 @@
 
         .player-card {
             background: linear-gradient(135deg, #1e1e1e 0%, #000000 100%);
-            border-radius: 20px; padding: 40px; border: 1px solid #333;
+            border-radius: 20px; padding: 30px; border: 1px solid #333;
         }
 
         .tag-momento {
@@ -82,12 +69,23 @@
         }
 
         .player-card h1 { font-family: 'Oswald'; font-size: 2.5rem; margin: 0; }
-        .player-card h2 { font-size: 3.5rem; font-weight: 900; margin: 5px 0; color: var(--naranja); }
+        .player-card h2 { font-size: 3rem; font-weight: 900; margin: 5px 0; text-transform: uppercase; }
 
         .play-btn {
-            background: var(--naranja); border: none; width: 80px; height: 80px;
+            background: var(--naranja); border: none; width: 70px; height: 70px;
             border-radius: 50%; cursor: pointer; display: flex; align-items: center;
-            justify-content: center; margin-top: 20px; transition: 0.3s;
+            justify-content: center; transition: 0.3s;
+        }
+
+        /* SECCIÓN DE AUDIOS */
+        .audio-gallery {
+            margin-top: 25px; background: rgba(255,255,255,0.03);
+            padding: 20px; border-radius: 15px; border: 1px solid #333;
+        }
+
+        .audio-item {
+            display: flex; align-items: center; justify-content: space-between;
+            background: #222; padding: 10px 15px; border-radius: 10px; margin-bottom: 10px;
         }
 
         /* PERFIL */
@@ -98,12 +96,12 @@
 
         .profile-img { width: 100%; height: 300px; object-fit: cover; background: #222; }
 
-        /* INFORMACION AL INSTANTE */
+        /* NOTICIAS */
         .news-section { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
         .section-title {
-            text-align: center; font-family: 'Oswald'; font-size: 2.5rem;
+            text-align: center; font-family: 'Oswald'; font-size: 2.2rem;
             margin-bottom: 30px; border-bottom: 4px solid var(--naranja);
-            display: table; margin-left: auto; margin-right: auto;
+            display: table; margin: 0 auto 30px auto;
         }
 
         .news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -113,33 +111,18 @@
             border-radius: 20px; padding: 15px; height: 550px;
         }
 
-        .col-header {
-            display: flex; align-items: center; gap: 10px;
-            font-family: 'Oswald'; font-size: 1.3rem; margin-bottom: 15px;
-        }
-
-        /* CARTEL RESALTADO PARA BELGRANO */
+        /* CARTEL BELGRANO */
         .belgrano-highlight {
-            background: var(--celeste-belgrano);
-            color: #000;
-            text-align: center;
-            padding: 12px;
-            border-radius: 10px;
-            margin-bottom: 15px;
-            font-family: 'Oswald';
-            font-weight: 700;
-            font-size: 1.2rem;
-            text-transform: uppercase;
-            box-shadow: 0 0 15px rgba(0, 174, 239, 0.4);
+            background: var(--celeste-b); color: #000; text-align: center;
+            padding: 12px; border-radius: 10px; margin-bottom: 15px;
+            font-family: 'Oswald'; font-weight: 700; text-transform: uppercase;
         }
 
         .wa-float {
             position: fixed; bottom: 30px; right: 30px;
             background: var(--verde-wa); color: white;
             padding: 15px 25px; border-radius: 50px;
-            text-decoration: none; font-weight: 900;
-            display: flex; align-items: center; gap: 10px;
-            z-index: 100; box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            text-decoration: none; font-weight: 900; z-index: 100;
         }
 
         @media (max-width: 900px) {
@@ -151,36 +134,55 @@
 
 <header>
     <div class="logo">
-        <img src="logosd.jpg" alt="Logo">
-        MATE DEPORTIVO
+        <img src="logo_mate_deportivo.png" alt="Logo"> MATE DEPORTIVO
     </div>
-    <div class="envivo-status">
-        <div class="dot"></div> EN VIVO
-    </div>
+    <div style="font-family:'Oswald'; color:var(--naranja);">● RADIO EN VIVO</div>
 </header>
 
 <div class="marquee-container">
     <div class="marquee-text">
-        ⚽ HOY EN ROSARIO: EL PIRATA VISITA AL CANALLA EN EL GIGANTE DE ARROYITO —— 🏆 ¡TRIUNFAZO DE LA T! TALLERES 2 - NEWELL'S 1 —— 🎙️ MAÑANA 18:30 HS: BOCA vs RIESTRA ——
+        ⚽ HOY JUEGA BELGRANO EN ROSARIO CONTRA CENTRAL —— 🏆 TALLERES GANÓ 2-1 Y ES LÍDER —— 🎙️ MAÑANA 18:30 HS: BOCA vs RIESTRA ——
     </div>
 </div>
 
 <div class="hero-container">
-    <main class="player-card">
-        <div class="tag-momento">COBERTURA ESPECIAL</div>
-        <h1>¡HOY JUEGA BELGRANO EN ROSARIO!</h1>
-        <h2>MATE DEPORTIVO</h2>
-        <button class="play-btn" id="playBtn">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
-        </button>
-        <p id="statusLabel" style="margin-top: 15px; font-weight: 700; letter-spacing: 1px;">EL PIRATA BUSCA EL GOLPE EN EL GIGANTE</p>
+    <main>
+        <div class="player-card">
+            <div class="tag-momento">AL AIRE</div>
+            <h1>ANÁLISIS DE LA FECHA 1</h1>
+            <h2>MATE DEPORTIVO</h2>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <button class="play-btn" id="playBtn">
+                    <svg width="35" height="35" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+                <span id="statusLabel" style="font-weight: 700;">HAZ CLIC PARA ESCUCHAR</span>
+            </div>
+        </div>
+
+        <div class="audio-gallery">
+            <h4 style="font-family:'Oswald'; color:var(--naranja); margin:0 0 15px 0;">🎙️ COMENTARIOS RECIENTES</h4>
+            
+            <div class="audio-item">
+                <span style="font-size: 0.8rem; font-weight: 700;">Análisis del 2-1 de la T</span>
+                <audio controls style="height: 30px; width: 150px;">
+                    <source src="audios/comentario-talleres.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+
+            <div class="audio-item">
+                <span style="font-size: 0.8rem; font-weight: 700;">La previa del Pirata en Rosario</span>
+                <audio controls style="height: 30px; width: 150px;">
+                    <source src="audios/previa-belgrano.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+        </div>
     </main>
 
     <aside class="profile-card">
-        <img src="relatando.jpg" alt="Tu Foto" class="profile-img" onerror="this.src='https://via.placeholder.com/400x500?text=RELATOR';">
-        <div class="profile-info">
-            <h3>MARCELO ACHÁVAL</h3>
-            <p>RELATOR & PERIODISTA</p>
+        <img src="perfil.jpg" alt="Relator" class="profile-img" onerror="this.src='https://via.placeholder.com/400x500?text=RELATOR';">
+        <div style="padding: 20px;">
+            <h3 style="margin: 0;">TU NOMBRE</h3>
+            <p style="color: var(--naranja); font-weight: 700; margin: 5px 0;">RELATOR & PERIODISTA</p>
         </div>
     </aside>
 </div>
@@ -190,27 +192,25 @@
     <div class="news-grid">
         
         <div class="column">
-            <div class="col-header">⚽ FÚTBOL CORDOBÉS</div>
-            <iframe width="100%" height="85%" src="https://rss.app/embed/v1/list/uO0tV6p5S6Xo0XpS" frameborder="0"></iframe>
+            <div style="font-family:'Oswald'; margin-bottom:10px;">⚽ MUNDO TALLERES</div>
+            <iframe width="100%" height="90%" src="https://rss.app/embed/v1/list/u2fVfXpW8FzG0K6n" frameborder="0"></iframe>
         </div>
 
         <div class="column">
-            <div class="belgrano-highlight">
-                HOY: CENTRAL vs BELGRANO
-            </div>
-            <div class="col-header">🎙️ ACTUALIDAD PIRATA</div>
-            <iframe width="100%" height="78%" src="https://rss.app/embed/v1/list/vLgYpXpW8FzG0K6n" frameborder="0"></iframe>
+            <div class="belgrano-highlight">CENTRAL vs BELGRANO</div>
+            <div style="font-family:'Oswald'; margin-bottom:10px;">🏴‍☠️ ACTUALIDAD PIRATA</div>
+            <iframe width="100%" height="80%" src="https://rss.app/embed/v1/list/uO0tV6p5S6Xo0XpS" frameborder="0"></iframe>
         </div>
 
         <div class="column">
-            <div class="col-header">🏎️ AUTOMOVILISMO</div>
-            <iframe width="100%" height="85%" src="https://rss.app/embed/v1/list/tvPz6UuHOnL9V3O7" frameborder="0"></iframe>
+            <div style="font-family:'Oswald'; margin-bottom:10px;">🏎️ POLIDEPORTIVO</div>
+            <iframe width="100%" height="90%" src="https://rss.app/embed/v1/list/tvPz6UuHOnL9V3O7" frameborder="0"></iframe>
         </div>
 
     </div>
 </section>
 
-<a href="https://wa.me/5491100000000?text=Hola!%20Opinando%20sobre%20el%20partido%20de%20Belgrano" class="wa-float" target="_blank">
+<a href="https://wa.me/5491100000000?text=Hola!%20Te%20escucho%20en%20Mate%20Deportivo" class="wa-float" target="_blank">
     MENSAJE AL AIRE 📲
 </a>
 
@@ -225,22 +225,4 @@
         if (!isPlaying) {
             audio.src = streamUrl; audio.load();
             audio.play().then(() => {
-                playBtn.innerHTML = '<svg width="40" height="40" viewBox="0 0 24 24" fill="white"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
-                statusLabel.innerText = 'ESTÁS ESCUCHANDO MATE DEPORTIVO EN VIVO';
-                isPlaying = true;
-            });
-        } else {
-            audio.pause(); audio.src = "";
-            playBtn.innerHTML = '<svg width="40" height="40" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>';
-            statusLabel.innerText = 'RADIO PAUSADA';
-            isPlaying = false;
-        }
-    };
-</script>
-
-</body>
-
-</html>
-
-
-
+                playBtn.innerHTML = '<svg width="35" height="35" viewBox="0 0 24 24" fill="white"><path d="M6 19h
