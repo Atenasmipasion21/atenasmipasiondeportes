@@ -1,17 +1,273 @@
-<header style="background-color: var(--negro); border-bottom: 3px solid var(--naranja); padding: 10px 5%; display: flex; justify-content: space-between; align-items: center;">
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EL SHOW DEPORTIVO | En Vivo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Montserrat:wght@400;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --naranja: #FF7A00;
+            --negro: #0D0D0D;
+            --gris-oscuro: #151515;
+            --blanco: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--negro);
+            color: var(--blanco);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+        header {
+            background-color: var(--negro);
+            border-bottom: 3px solid var(--naranja);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .logo-container img {
+            height: 70px;
+            width: auto;
+        }
+
+        .en-vivo-tag {
+            font-family: 'Oswald', sans-serif;
+            color: var(--naranja);
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-transform: uppercase;
+        }
+
+        .dot {
+            height: 12px;
+            width: 12px;
+            background-color: #ff0000;
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.9); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.5; }
+            100% { transform: scale(0.9); opacity: 1; }
+        }
+
+        /* CONTENEDOR PRINCIPAL */
+        .main-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            padding: 40px 5%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* LADO IZQUIERDO: REPRODUCTOR */
+        .player-section {
+            flex: 2;
+            min-width: 320px;
+            background: var(--gris-oscuro);
+            padding: 40px;
+            border-radius: 15px;
+            border-left: 5px solid var(--naranja);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .badge-aire {
+            background: #ff0000;
+            color: white;
+            padding: 4px 12px;
+            font-weight: 800;
+            font-size: 0.8rem;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            display: inline-block;
+            text-transform: uppercase;
+        }
+
+        .player-controls {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            margin-top: 30px;
+            background: rgba(255,255,255,0.05);
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        .play-btn {
+            background: var(--naranja);
+            border: none;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 32px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .play-btn:hover { 
+            transform: scale(1.1); 
+            box-shadow: 0 0 25px rgba(255, 122, 0, 0.6); 
+        }
+
+        /* LADO DERECHO: PERFIL DEL RELATOR */
+        .profile-section {
+            flex: 1;
+            min-width: 280px;
+            background: var(--blanco);
+            color: var(--negro);
+            padding: 0;
+            border-radius: 15px;
+            overflow: hidden;
+            height: fit-content;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 280px;
+            background: #222;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .profile-img img { width: 100%; height: 100%; object-fit: cover; }
+
+        .profile-info { padding: 25px; }
+        .profile-info h3 { font-family: 'Oswald', sans-serif; margin: 0; font-size: 1.8rem; text-transform: uppercase; }
+        .profile-info .cargo { color: var(--naranja); font-weight: 800; margin-bottom: 15px; display: block; font-size: 0.9rem; }
+
+        /* WHATSAPP FLOTANTE */
+        .wa-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #25D366;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+            z-index: 999;
+            transition: 0.3s;
+        }
+
+        .wa-float:hover { transform: translateY(-5px); background: #1ebe57; }
+
+        /* RESPONSIVO */
+        @media (max-width: 768px) {
+            .main-container { flex-direction: column; }
+            header { flex-direction: column; gap: 15px; text-align: center; }
+            .player-section { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
     <div class="logo-container">
-        <img src="logo_fin_deportivo.png" alt="Fin Deportivo" style="height: clamp(60px, 10vw, 90px); width: auto; object-fit: contain;">
+        <img src="logo_show_deportivo.png" alt="El Show Deportivo Logo" onerror="this.alt='EL SHOW DEPORTIVO'; this.style.color='#FF7A00'; this.style.fontWeight='bold';">
     </div>
-    <div class="en-vivo-tag" style="font-family: 'Oswald'; color: var(--naranja); text-transform: uppercase;">
+    <div class="en-vivo-tag">
         <span class="dot"></span> En Vivo
     </div>
 </header>
 
-<script>
-    // Cambia el título de la pestaña del navegador
-    document.title = "FIN DEPORTIVO | La Meta del Deporte";
+<div class="main-container">
     
-    // Y asegúrate de actualizar el texto del WhatsApp
-    const waLink = document.querySelector('.wa-float');
-    if(waLink) waLink.href = "https://wa.me/TUNUMERO?text=Hola!%20Te%20estoy%20escuchando%20en%20Fin%20Deportivo";
+    <div class="player-section">
+        <div class="badge-aire">En el aire</div>
+        <h2 style="font-family: 'Oswald'; font-size: 2.5rem; margin: 0 0 10px 0;">RELATOS Y ANÁLISIS INDEPENDIENTE</h2>
+        <p style="opacity: 0.7; font-size: 1.1rem;">Sintoniza la mejor información deportiva. Toda la pasión, minuto a minuto.</p>
+        
+        <div class="player-controls">
+            <button class="play-btn" id="playBtn" title="Reproducir">▶</button>
+            <div>
+                <span id="statusTitle" style="display: block; font-weight: 800; font-size: 1.1rem;">HAZ CLIC PARA ESCUCHAR</span>
+                <small id="statusDesc" style="opacity: 0.6;">Transmisión vía RadioBOSS & Zeno.fm</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="profile-section">
+        <div class="profile-img">
+            <img src="perfil.jpg" alt="Relator" onerror="this.style.display='none';">
+            <span style="position: absolute; z-index: -1; color: #666;">[TU FOTO AQUÍ]</span>
+        </div>
+        <div class="profile-info">
+            <h3>Tu Nombre Aquí</h3>
+            <span class="cargo">Relator & Comentarista</span>
+            <p>Llevando la emoción del deporte con un análisis técnico y apasionado. Sigue cada jugada en mi canal oficial.</p>
+        </div>
+    </div>
+
+</div>
+
+<a href="https://wa.me/TUNUMERO?text=Hola!%20Te%20estoy%20escuchando%20en%20El%20Show%20Deportivo" class="wa-float" target="_blank">
+    <span>📱</span> MENSAJE AL AIRE
+</a>
+
+<script>
+    const playBtn = document.getElementById('playBtn');
+    const statusTitle = document.getElementById('statusTitle');
+    const statusDesc = document.getElementById('statusDesc');
+    
+    let isPlaying = false;
+    
+    // 1. REEMPLAZA ESTE ENLACE POR TU "DIRECT STREAM URL" DE ZENO.FM
+    const streamUrl = 'https://stream.zeno.fm/TU_CODIGO_AQUI'; 
+    
+    let audio = new Audio();
+
+    playBtn.addEventListener('click', function() {
+        if (!isPlaying) {
+            // Refrescamos el src para evitar delay y limpiar buffer viejo
+            audio.src = streamUrl; 
+            audio.load();
+            
+            audio.play().then(() => {
+                playBtn.innerHTML = '&#10074;&#10074;'; // Icono de Pausa
+                statusTitle.innerText = 'ESTÁS ESCUCHANDO EN VIVO';
+                statusDesc.innerText = 'Señal Digital HD';
+                isPlaying = true;
+            }).catch(e => {
+                console.error("Error de audio:", e);
+                alert("La señal aún no está disponible. Asegúrate de que RadioBOSS esté emitiendo.");
+            });
+        } else {
+            // Al pausar, desconectamos el flujo para no consumir datos
+            audio.pause();
+            audio.src = ""; 
+            playBtn.innerHTML = '▶';
+            statusTitle.innerText = 'RADIO PAUSADA';
+            statusDesc.innerText = 'Haz clic para retomar el vivo';
+            isPlaying = false;
+        }
+    });
 </script>
+
+</body>
+</html>
