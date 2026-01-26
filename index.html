@@ -154,7 +154,7 @@
         <img src="logosd.jpg" alt="Atenas mi pasión Deportes" onerror="this.src='https://via.placeholder.com/200x80/0d0d0d/FF7A00?text=MATE+DEPORTIVO'">
     </div> -->
     <h1>
-      <span color: var(--naranja)>Atenas</span> mi pasión deportes
+      <span style="color: var(--naranja);>Atenas</span> mi pasión deportes
     </h1>
     <div style="font-family: 'Oswald'; color: /*var(--naranja)*/(255,0,0);">• EN VIVO</div>
 </header>
@@ -269,7 +269,7 @@
     function resetTimer() { pauseTimer(); elapsedTime = 0; document.getElementById("display-time").innerText = "00:00"; document.getElementById("period-text").innerText = "PRE-PARTIDO"; }
 
     // --- RADIO ---
-    const audio = new Audio(/*'https://stream.zeno.fm/iawl3xy09qzt'*/ 'https://www.youtube.com/watch?v=EnVIk1pG0_0');
+    const audio = new Audio('https://www.youtube.com/watch?v=EnVIk1pG0_0');//https://stream.zeno.fm/iawl3xy09qzt
     document.getElementById('playBtn').onclick = function() {
         if(audio.paused) { audio.play(); this.innerText = '⏸'; }
         else { audio.pause(); this.innerText = '▶'; }
@@ -278,6 +278,7 @@
 
 </body>
 </html>
+
 
 
 
